@@ -1,3 +1,0 @@
-function togglePassword(){const p=document.getElementById('password');const b=p.nextElementSibling;p.type=p.type==='password'?'text':'password';b.textContent=p.type==='password'?'Show':'Hide'}
-function confirmDelete(){return confirm('Are you sure you want to delete this record? This action cannot be undone.')}function toggleFilters(){document.getElementById('filters')?.classList.toggle('show')}
-document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.modal).showModal()));document.querySelectorAll('.close-dialog').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));setTimeout(()=>document.querySelectorAll('.alert.success').forEach(a=>a.remove()),3500);

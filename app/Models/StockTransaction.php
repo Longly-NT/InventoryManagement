@@ -24,8 +24,6 @@ class StockTransaction extends Model
         'transaction_quantity', 'admin_id', 'supplier_id',
     ];
 
-    protected $casts = ['transaction_updateat' => 'datetime'];
-
     public function stock()
     {
         return $this->belongsTo(Stock::class, 'stock_id', 'stock_id');

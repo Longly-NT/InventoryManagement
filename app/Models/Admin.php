@@ -2,12 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Model;
 
-class Admin extends Authenticatable
+class Admin extends Model
 {
-    use HasApiTokens;
     protected $table = 'tbl_admin';
     protected $primaryKey = 'admin_id';
     public $timestamps = false;
@@ -21,9 +19,6 @@ class Admin extends Authenticatable
     ];
 
     protected $hidden = ['admin_password'];
-
-    public function getAuthPasswordName(): string { return 'admin_password'; }
-    public function getAuthPassword(): string { return $this->admin_password; }
 
     public function stocks()
     {
