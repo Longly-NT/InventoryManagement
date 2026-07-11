@@ -10,7 +10,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         DB::table('tbl_admin')->insert([
-            ['admin_id' => 1, 'admin_name' => 'Bunlong',  'admin_img' => '', 'admin_email' => 'LongLong@inventory.com', 'admin_password' => bcrypt('password'), 'admin_phone' => '12345678', 'admin_createat' => now()],
+            ['admin_id' => 1, 'admin_name' => 'Bunlong',  'admin_img' => '', 'admin_email' => 'admin@stockly.test', 'admin_password' => bcrypt('password'), 'admin_phone' => '12345678', 'admin_createat' => now()],
             ['admin_id' => 2, 'admin_name' => 'Senghab',  'admin_img' => '', 'admin_email' => 'HabHab@inventory.com',  'admin_password' => bcrypt('password'), 'admin_phone' => '98765432', 'admin_createat' => now()],
             ['admin_id' => 3, 'admin_name' => 'NangNang', 'admin_img' => '', 'admin_email' => 'NangNang@inventory.com','admin_password' => bcrypt('password'), 'admin_phone' => '11223344', 'admin_createat' => now()],
         ]);
