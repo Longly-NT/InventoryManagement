@@ -34,4 +34,9 @@ class Admin extends Authenticatable
     {
         return $this->hasMany(StockTransaction::class, 'admin_id', 'admin_id');
     }
+
+    public function profileImage()
+    {
+        return $this->hasOne(AdminProfileImage::class, 'admin_id', 'admin_id');
+    }
 }

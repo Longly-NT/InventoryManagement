@@ -4,7 +4,7 @@ use App\Models\{Admin,Category,Product,Stock,StockTransaction,Supplier};
 use Illuminate\Http\Request; use Illuminate\Support\Facades\{DB,Hash};
 
 class InventoryController extends Controller {
- private function base(){ return ['admin'=>Admin::find(session('admin_id'))]; }
+ private function base(){ return ['admin'=>Admin::with('profileImage')->find(session('admin_id'))]; }
  public function dashboard(){
   $out=StockTransaction::where('transaction_status','Out-of-stock');
   $sales=(clone $out)->sum('transaction_quantity'); $revenue=(clone $out)->selectRaw('COALESCE(SUM(transaction_quantity*transaction_value),0) total')->value('total');
@@ -28,5 +28,5 @@ class InventoryController extends Controller {
  public function supplierIndex(Request $r){$suppliers=Supplier::with('category')->when($r->search,fn($q,$s)=>$q->where('supplier_name','like',"%$s%"))->paginate(9)->withQueryString();return view('suppliers.index',array_merge($this->base(),compact('suppliers'))+['categories'=>Category::all()]);}
  public function tracking(Request $r){$transactions=StockTransaction::with(['stock.product','supplier','admin'])->when($r->type,fn($q,$t)=>$q->where('transaction_status',$t))->orderByDesc('transaction_id')->paginate(10)->withQueryString();return view('tracking',array_merge($this->base(),compact('transactions')));}
  public function settings(){return view('settings',array_merge($this->base()));}
- public function updateSettings(Request $r){$a=Admin::findOrFail(session('admin_id'));$d=$r->validate(['admin_name'=>'required|max:50','admin_email'=>'required|email|unique:tbl_admin,admin_email,'.$a->admin_id.',admin_id','admin_phone'=>'required|max:20','password'=>'nullable|min:8|confirmed']);$a->update(['admin_name'=>$d['admin_name'],'admin_email'=>$d['admin_email'],'admin_phone'=>$d['admin_phone']]+(!empty($d['password'])?['admin_password'=>Hash::make($d['password'])]:[]));session(['admin_name'=>$a->admin_name]);return back()->with('success','Profile updated successfully.');}
+ public function updateSettings(Request $r){$a=Admin::with('profileImage')->findOrFail(session('admin_id'));$d=$r->validate(['admin_name'=>'required|max:50','admin_email'=>'required|email|unique:tbl_admin,admin_email,'.$a->admin_id.',admin_id','admin_phone'=>'required|max:20','admin_img'=>'nullable|image|mimes:jpg,jpeg,png,webp|max:2048','password'=>'nullable|min:8|confirmed']);$updateData=['admin_name'=>$d['admin_name'],'admin_email'=>$d['admin_email'],'admin_phone'=>$d['admin_phone']]+(!empty($d['password'])?['admin_password'=>Hash::make($d['password'])]:[]);if($r->hasFile('admin_img')){$file=$r->file('admin_img');$a->profileImage()->updateOrCreate(['admin_id'=>$a->admin_id],['mime_type'=>$file->getMimeType(),'image_data'=>base64_encode(file_get_contents($file->getRealPath()))]);}$a->update($updateData);session(['admin_name'=>$a->admin_name]);return back()->with('success','Profile updated successfully.');}
 }

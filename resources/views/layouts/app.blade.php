@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
+@php($adminImage = isset($admin) && $admin->profileImage ? 'data:'.$admin->profileImage->mime_type.';base64,'.$admin->profileImage->image_data : null)
 <aside class="sidebar" id="sidebar">
     <div class="logo">
         <div class="logo-symbol"><span></span><span></span><span></span></div>
@@ -52,8 +53,12 @@
             <input name="search" value="{{ request('search') }}" placeholder="Search">
         </form>
         <a class="profile" href="{{ route('settings') }}">
-            <span class="figma-avatar"><b>FAST</b><small>DELIVERY</small></span>
-            <span><b>Name</b><small>Admin</small></span>
+            @if($adminImage)
+                <img class="topbar-avatar-image" src="{{ $adminImage }}" alt="{{ $admin->admin_name ?? 'Admin' }} profile photo">
+            @else
+                <span class="figma-avatar"><b>FAST</b><small>DELIVERY</small></span>
+            @endif
+            <span><b>{{ $admin->admin_name ?? 'Admin' }}</b><small>Admin</small></span>
             <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>
         </a>
     </header>

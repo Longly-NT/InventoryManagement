@@ -2,7 +2,7 @@
 namespace App\Http\Controllers;
 use App\Models\{Admin,Category,Supplier}; use Illuminate\Http\Request;
 class SupplierWebController extends Controller {
- private function data(array $extra=[]){return array_merge(['admin'=>Admin::find(session('admin_id'))],$extra);}
+ private function data(array $extra=[]){return array_merge(['admin'=>Admin::with('profileImage')->find(session('admin_id'))],$extra);}
  public function index(Request $r){$suppliers=Supplier::with('category')->when($r->search,fn($q,$s)=>$q->where('supplier_name','like',"%$s%"))->paginate(9)->withQueryString();return view('suppliers.index',$this->data(compact('suppliers')+['categories'=>Category::all()]));}
  public function create(){return view('suppliers.form',$this->data(['supplier'=>new Supplier,'categories'=>Category::all()]));}
  public function show(Supplier $supplier){$supplier->load(['category','products']);return view('suppliers.show',$this->data(compact('supplier')));}
